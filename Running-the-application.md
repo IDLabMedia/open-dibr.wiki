@@ -1,5 +1,5 @@
 # Quick start
-This github repo contains small [example datasets](https://github.com/jlartois/dibr/tree/main/examples). They can be used to test if the application is working correctly. To run an example, you might need to alter the paths of options `-i` and `-j` to point to where the example is stored on your machine relative to the executable:
+This github repo contains small [example datasets](https://github.com/IDLabMedia/open-dibr/tree/main/examples). They can be used to test if the application is working correctly. To run an example, you might need to alter the paths of options `-i` and `-j` to point to where the example is stored on your machine relative to the executable:
 ```
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json
 ```
@@ -62,7 +62,7 @@ To only use a subset of the input cameras for each frame, e.g. 2, execute the co
 ```
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 --max_nr_inputs 2
 ```
-Say you want to save the output images for specific viewpoints and camera intrinsics. First you need to make a JSON file similar to [example_output.json](https://github.com/jlartois/dibr/blob/main/examples/Fan/example_output.json) that instead of input cameras, contains the output cameras for which you want to render and save the results. You also need to specify where you want the output images to be saved and make sure this folder exists. For this example, we will simply save everything to the directory with the executable, i.e. ".". The result is a .yuv file that contains a sequence of the output frames in YCbCr yuv444p format.
+Say you want to save the output images for specific viewpoints and camera intrinsics. First you need to make a JSON file similar to [example_output.json](https://github.com/IDLabMedia/open-dibr/blob/main/examples/Fan/example_output.json) that instead of input cameras, contains the output cameras for which you want to render and save the results. You also need to specify where you want the output images to be saved and make sure this folder exists. For this example, we will simply save everything to the directory with the executable, i.e. ".". The result is a .yuv file that contains a sequence of the output frames in YCbCr yuv444p format.
 ```
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 -p ../../examples/Fan/example_output.json -o .
 ```
@@ -97,4 +97,4 @@ RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json -static //
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --static // Works
 ```
 2. The scene does not look as expected, like in the illustration below. This means that you should try a different value for `max_triangle_size`, which determines how triangles are discarded based on their circumference.
-![Bad max triangle size values](https://github.com/jlartois/dibr/blob/main/docs/max_triangle_size.png)
+![Bad max triangle size values](https://github.com/IDLabMedia/open-dibr/blob/main/docs/max_triangle_size.png)
