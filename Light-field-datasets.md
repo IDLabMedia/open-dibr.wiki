@@ -1,15 +1,15 @@
 The Depth-Image-Based Renderer takes as input a light field dataset, captured by a multi-view camera setup. This dataset should consist of color and depth information for each input camera. This page elaborates on the picture formats that are supported. Note that audio is not supported and will simply be ignored.
 
 # Requirements
-Two examples of dataset can be found under [Fan](https://github.com/jlartois/dibr/tree/main/examples/Fan) and [Painter](https://github.com/jlartois/dibr/tree/main/examples/Painter). These illustrate the general two types of datasets that OpenDIBR accepts:
-1. **Images** as PNG files (like [Painter](https://github.com/jlartois/dibr/tree/main/examples/Painter))
-2. **Videos** encoded through H.265 (HEVC) as MP4 files (like [Fan](https://github.com/jlartois/dibr/tree/main/examples/Fan)). B-frames are not supported, only I- and P-frames.
+Two examples of dataset can be found under [Fan](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan) and [Painter](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Painter). These illustrate the general two types of datasets that OpenDIBR accepts:
+1. **Images** as PNG files (like [Painter](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Painter))
+2. **Videos** encoded through H.265 (HEVC) as MP4 files (like [Fan](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan)). B-frames are not supported, only I- and P-frames.
 
 If you use PNGs, the scene will be static, i.e. objects in the scene will not change in time. If you use videos, the scene will change in time, unless `--static` is passed on the command line.
 
 Per dataset, all PNGs or MP4s are located in the same folder, which is passed through `-i` or `--input_dir` on the command line.
 
-Additionally, each dataset should have a **JSON file** containing information about the camera intrinsics and extrinsics of each input camera. This file is passed through `-j` or `-input_json` on the command line. An [example](https://github.com/jlartois/dibr/blob/main/examples/Fan/example.json) of such a JSON file is:
+Additionally, each dataset should have a **JSON file** containing information about the camera intrinsics and extrinsics of each input camera. This file is passed through `-j` or `-input_json` on the command line. An [example](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan/example.json) of such a JSON file is:
 
 ```
 {
@@ -145,7 +145,7 @@ Note that this mapping is **non-linear**. Close to the near plane, the depth map
 
 Here is an example of a depth map:
 
-<img src="https://github.com/jlartois/dibr/blob/main/examples/Painter/v00_depth.png" alt="painter_v00_depth" width="500"/>
+<img src="https://github.com/IDLabMedia/open-dibr/blob/main/examples/Painter/v00_depth.png" alt="painter_v00_depth" width="500"/>
 
 # Make your own datasets
 Say that you have a set of color and depth images/videos for cameras of which the intrinsics and extrinsics are known. To be able to use these images/videos in OpenDIBR, you will have to create the JSON file with the camera parameters, as discussed above. You will also need to convert your images to PNGs or videos to MP4s with accepted bit depths, if this was not the case yet. Below, some example FFmpeg commands or Python scripts are provided to help you with this.
@@ -160,7 +160,7 @@ ffmpeg -hide_banner -s:v 1920x1080 -r 30 -pix_fmt yuv420p10le -i v00_texture_192
 Here, `25` is the frame number to be extracted, starting from zero. Be sure to change the resolution `-s:v` and `-pix_fmt` to fit your case.
 
 ### YUV (YCbCr) Depth map to PNG
-Example code to convert `yuv420p`/`yuv420p10le`/`yuv420p12le`/`yuv420p16le` depth map files to `gray`/`gray16be` PNG files can be found in [`scripts/yuv_depth_to_png.py`](https://github.com/jlartois/dibr/blob/main/scripts/yuv_depth_to_png.py). For some reason, using FFmpeg for this task resulted in incorrect depth maps. For example:
+Example code to convert `yuv420p`/`yuv420p10le`/`yuv420p12le`/`yuv420p16le` depth map files to `gray`/`gray16be` PNG files can be found in [`scripts/yuv_depth_to_png.py`](https://github.com/IDLabMedia/open-dibr/blob/main/scripts/yuv_depth_to_png.py). For some reason, using FFmpeg for this task resulted in incorrect depth maps. For example:
 ```
 python yuv_depth_to_png.py v00_depth_1920x1080_yuv420p16le.yuv 1920 1080 25 yuv420p16le v00_depth.png
 ```
@@ -180,13 +180,13 @@ This can easily be done through ffmpeg, for example:
 ```
 ffmpeg -hide_banner -s:v 1920x1080 -r 30 -pix_fmt yuv420p16le -i v00_depth_1920x1080_yuv420p16le.yuv -c:v libx265 -x265-params lossless=1:bframes=0 -preset slow -an -pix_fmt yuv420p12le v00_depth_1920x1080_yuv420p12le.mp4
 ```
-For depth maps, I do recommend using lossless compression if the scene contains fine details (e.g. [Fan](https://github.com/jlartois/dibr/tree/main/examples/Fan)). 
+For depth maps, I do recommend using lossless compression if the scene contains fine details (e.g. [Fan](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan )). 
 
 # Other example datasets
 This section provides download links for other example datasets (**TODO coming soon**). These datasets are ready to be used by OpenDIBR. Here is a brief overview of what to expect:
 
-![overview_mpeg](https://github.com/jlartois/dibr/blob/main/docs/overview_mpegi_datasets.png)
-![overview_idlab](https://github.com/jlartois/dibr/blob/main/docs/overview_idlab_datasets.png)
+![overview_mpeg](https://github.com/IDLabMedia/open-dibr/blob/main/docs/overview_mpegi_datasets.png)
+![overview_idlab](https://github.com/IDLabMedia/open-dibr/blob/main/docs/overview_idlab_datasets.png)
 
 |                    | nr. cameras | type   | projection                  | camera placement                                      |
 |--------------------|-------------|--------|-----------------------------|-------------------------------------------------------|
