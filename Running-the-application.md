@@ -18,6 +18,7 @@ The supported command line options are described in the tables below. Note that 
 | \-\-vr                | bool   | Render the output to a VR headset                                                                                               |         | N        |
 | \-\-static            | bool   | The input light field consists of PNGs, or of videos where only the '\-\-framenr' frame needs to be decoded                       |         | N        |
 | \-\-frame_nr          | int    | The frame that needs to be shown if the input light field consists of videos and option '--static' is set                       | 0       | N        |
+| \-\-target_fps        | int    | The target application fps in case of video inputs. Needs to be a multiple of 30, which is the assumed framerate of the videos.                       | 90       | N        |
 | \-\-max_nr_inputs     | int    | The maximum number of input images/videos that will be processed per frame (-1 if all need to be processed)                     | \-1      | N        |
 | \-\-show_inputs     | bool    | This setting will display the positions and rotations of the input and output cameras on screen, as well as which inputs are used to render the current frame.                     |       | N        |
 | \-t     | int   | The number of threads used by the thread pool to decode the MP4 videos (if --static is not defined). Should be >= 2. Recommended: #CPU cores - 1  | 2        | N        |
