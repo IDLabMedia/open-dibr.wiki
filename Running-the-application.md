@@ -25,7 +25,7 @@ The supported command line options are described in the tables below. Note that 
 | \-\-asap              | bool   | Decode and play the image/video frames as soon as possible (basically disabling the Vsync@90Hz)                                 |         | N        |
 | \-\-mesh_subdivisions | int    | The detail level of the triangle meshes, full resolution if 0, 1/2 resolution if 1, 1/3 resolution if 2, etc. Must lie in [0,5] | 0       | N        |
 | \-\-blending_factor  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;| int    | The higher this factor, the more blending between inputs there is, as an int in [0,10]                                          | 1       | N        |
-| \-\-max_triangle_size | float    | Triangles with a circumferences larger than this value will be discarded. It uses the same metric as the depth map. Note that this threshold loosens up for larger depth values, where the depth map is less accurate.                                                       | 0.05       | N        |
+| \-\-triangle_deletion_margin | float    | The higher this value, the less strict the threshold for deletion of stretched triangles. Should be > 1. Note that this threshold loosens up for larger depth values, where the depth map is less accurate.                                                       | 10.0       | N        |
 
 Command line options related to saving output images and/or performance stats to disk:
 
