@@ -6,7 +6,7 @@ The paper contains two tests:
 2. Computational performance measurements
 
 # Qualitative comparison to TMIV and NeRF
-For six datasets (**Fan, Frog, Kitchen, Painter, Barbershop_mirror and Zen_Garden_mirror**), **OpenDIBR**, **NeRF** and **TMIV** were tested in order to compare their visual quality. In practice, the cameras for each dataset were divided in two groups: the 'input cameras' that are used as input for each system, and the 'output cameras' for which they all generated an image. In this way, ground truth images were present to calculate objective quality metrics, e.g. PNSR.
+For six datasets (**Fan, Frog, Kitchen, Painter, Barbershop_c and Zen_Garden_c**), **OpenDIBR**, **NeRF** and **TMIV** were tested in order to compare their visual quality. In practice, the cameras for each dataset were divided in two groups: the 'input cameras' that are used as input for each system, and the 'output cameras' for which they all generated an image. In this way, ground truth images were present to calculate objective quality metrics, e.g. PNSR.
 
 The image below shows which camera was used as input (blue) or output (orange). The choice was made to assign cameras as inputs as much as possible, since the quality of NeRF highly depends on the inputs provided.
 
