@@ -1,6 +1,6 @@
 A paper on this software tool is currently being written/evaluated. The paper summarizes the results for multiple experiments that measure the computational performance and visual quality. This page elaborates on how to reproduce the results. For the paper, the results were generated from a desktop with a i9-9900K, 8 core CPU and a RTX 2080 Ti GPU, on Windows.
 
-Paper contains two tests:
+The paper contains two tests:
 
 1. Qualitative comparison to TMIV and NeRF
 2. Computational performance measurements
