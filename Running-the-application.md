@@ -45,36 +45,36 @@ Command line options to control the output image:
 
 
 # Command line examples
-I recommend [playing around with](#navigation-in-the-application) `--max_triangle_size`, since each scene has a different optimal value.
+I recommend [playing around with](#navigation-in-the-application) `--triangle_deletion_margin`, since each scene has a different optimal value. For Fan and Painter, the default value of 10 is fine though.
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02
-RealtimeDIBR -i ../../examples/Painter -j ../../examples/Painter/example.json --max_triangle_size 0.01
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --triangle_deletion_margin 10
+RealtimeDIBR -i ../../examples/Painter -j ../../examples/Painter/example.json --triangle_deletion_margin 10
 ```
 
 To see the application in Virtual Reality using SteamVR and a SteamVR-supported HMD:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 --vr
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --vr
 ```
 To freeze the videos in time on a specific frame (starting from zero), e.g. 50, do:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 --static --frame_nr 50
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --static --frame_nr 50
 ```
 To only use a subset of the input cameras for each frame, e.g. 2, execute the command below. This is useful to speed up performance when using larger datasets. The application decides for each frame which 'max\_nr\_inputs' input views are most useful to render the current output view and only processes these. Note that in the case of videos, that still means that all frames of all videos need to be decoded, so do not expect a linear performance improvement.
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 --max_nr_inputs 2
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_nr_inputs 2
 ```
 Say you want to save the output images for specific viewpoints and camera intrinsics. First you need to make a JSON file similar to [example_output.json](https://github.com/IDLabMedia/open-dibr/blob/main/examples/Fan/example_output.json) that instead of input cameras, contains the output cameras for which you want to render and save the results. You also need to specify where you want the output images to be saved and make sure this folder exists. For this example, we will simply save everything to the directory with the executable, i.e. ".". The result is a .yuv file that contains a sequence of the output frames in YCbCr yuv444p format.
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 -p ../../examples/Fan/example_output.json -o .
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json -p ../../examples/Fan/example_output.json -o .
 ```
 To measure the time (in milliseconds) it takes to render each frame, you need to specify the path to a CSV file:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 --fps_csv ./milliseconds_per_frame.csv
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --fps_csv ./milliseconds_per_frame.csv
 ```
 
 Output camera with a nice blue background color:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_triangle_size 0.02 --background 135,206,235
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --background 135,206,235
 ```
 
 # Navigation in the application
@@ -84,7 +84,7 @@ While the application is running (**not** in `--vr` mode), the viewer can naviga
 
 Other useful keyboard inputs (that will also work in `--vr` mode):
 - **Esc** to exit the application.
-- **G** and **H** to decrease/increase `--max_triangle_size` in steps of 0.01.
+- **G** and **H** to decrease/increase `--triangle_deletion_margin` in steps of 0.5.
 - **C** and **V** to slow down/speed up the camera.
 - **B** and **N** to decrease/increase the `blend_factor`. The `blend_factor` will be clipped to [0, 10].
 - **R** toggles the control of the small window in the bottom right corner created through option `--show_inputs` on the command line. So after tapping **R** once, the mouse buttons and wheel can be used to control the camera movement in the small window.
@@ -97,5 +97,5 @@ When in `--vr` mode, the **joysticks** or **trackpads** on the VR controllers ca
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json -static // Returns: Option 's' does not exist
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --static // Works
 ```
-2. The scene does not look as expected, like in the illustration below. This means that you should try a different value for `max_triangle_size`, which determines how triangles are discarded based on their circumference.
+2. The scene does not look as expected, like in the illustration below. This means that you should try a different value for `triangle_deletion_margin`, which determines how triangles are discarded based on their circumference.
 ![Bad max triangle size values](https://github.com/IDLabMedia/open-dibr/blob/main/docs/max_triangle_size.png)
