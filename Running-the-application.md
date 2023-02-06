@@ -3,7 +3,7 @@ This github repo contains small [example datasets](https://github.com/IDLabMedia
 ```
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json
 ```
-I recommend using `--max_triangle_size` as well, see [Command line examples](#command-line-examples).
+I recommend using `--triangle_deletion_margin` as well, see [Command line examples](#command-line-examples).
 To learn more about how to navigate around the scene and change important settings in the application, [read this](#navigation-in-the-application).
 
 If you run into unexpected problems, please read [Common Problems](#common-problems) before opening an issue.
