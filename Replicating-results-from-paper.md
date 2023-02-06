@@ -27,23 +27,23 @@ RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --fps_csv 
 Determining the computation performance of an application like this is **difficult. Please read the rest of this page with care.**
 
 Consider four cases:
-1. Image (PNG) dataset or `--static` is used, without `--vr`
+**Case 1.** Image (PNG) dataset or `--static` is used, without `--vr`
 
 This is the simplest case. Each frame is rendered as fast as possible, there are no synchronization limits. 
 
-2. Image (PNG) dataset or `--static` is used, with `--vr`
+**Case 2.** Image (PNG) dataset or `--static` is used, with `--vr`
 
 SteamVR imposes Vsync with a certain refresh rate, which is often fixed, e.g. 90Hz for the HTC Vive (Pro). 
 This means that even if frames could in theory be rendered faster than 90Hz, **OpenVR will run a waiting loop to limit the frame rate to 90Hz**. If the theoretical framerate is slower than 90Hz, this waiting loop will limit the actual frame rate to 45Hz, or in really slow cases, to 30Hz, 22.5Hz, etc.
 
 Note that if SteamVR sets the Vsync to a refresh rate of 90Hz, **any framerate lower than 90Hz basically means that the application should not be used at all.** This is because the head position will already be out of date when the frame will be shown on the display.
 
-3. Video (MP4) dataset without `--static` and without `--vr`
+**Case 3.** Video (MP4) dataset without `--static` and without `--vr`
 
 The videos have a certain framerate, which is assumed to be 30 frames per second (fps). This is separate from the framerate of OpenDIBR itself, which can generate and display frames way faster. However, OpenDIBR does need to make sure that each 33.333 milliseconds, it uses the next frames from the input videos to render the next few output frames.
 
 This means that OpenDIBR should run at a multiple of 30 fps, since each frame should take roughly the same amount of time. The frame duration reported in the CSV will therefor also be (close to) multiples of 30.
 
-4. Video (MP4) dataset without `--static` and with `--vr`
+**Case 4.** Video (MP4) dataset without `--static` and with `--vr`
 
 This case combines the previous two situations. In short, OpenDIBR either manages to achieve a frame rate of 90Hz or does not.
