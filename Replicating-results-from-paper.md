@@ -20,8 +20,12 @@ To run NeRF [(Instant Neural Graphics Primitives)](https://github.com/NVlabs/ins
 To run [TMIV](https://gitlab.com/mpeg-i-visual/tmiv): follow their build instructions to create an executable and check if it runs as expected. This implementation accepts raw YCbCr files instead of compressed videos. 
 
 # Computational performance measurements
+OpenDIBR was run on eight different datasets (**Classroom, Fan, Kitchen, Frog, Painter, Zen_Garden_s** and **Barbershop_s**) to create Tables 4 and 5 in the paper. Each time, the number of input views was one of [1,2,4,8].
 
-## How to measure the framerate of OpenDIBR
+## Download and instructions
+The light field datasets, JSON files, command line files and instructions can be downloaded from [here](https://cloud.ilabt.imec.be/index.php/s/z4bm23cy2ineApS) under folder `computational_performance`.
+
+## Difficulties measuring the framerate of OpenDIBR
 OpenDIBR measures the time each frame takes to render. When adding `--fps_csv your_file.csv` to the command line, these times will be written to the provided CSV file in milliseconds. For example:
 ```
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --fps_csv milliseconds_per_frame.csv
