@@ -183,26 +183,27 @@ ffmpeg -hide_banner -s:v 1920x1080 -r 30 -pix_fmt yuv420p16le -i v00_depth_1920x
 For depth maps, I do recommend using lossless compression if the scene contains fine details (e.g. [Fan](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan )). 
 
 # Other example datasets
-This section provides download links for other example datasets (**TODO coming soon**). These datasets are ready to be used by OpenDIBR. Here is a brief overview of what to expect:
+More datasets can downloaded from [here](https://cloud.ilabt.imec.be/index.php/s/z4bm23cy2ineApS) in folder `full_datasets`. These datasets are ready to be used by OpenDIBR. These datasets are provided by [IDLab MEDIA](https://media.idlab.ugent.be/) and were derived from [here](https://github.com/IDLabMedia/large-lightfields-dataset/blob/main/README.md).
+Here is a brief overview of what to expect:
 
-![overview_mpeg](https://github.com/IDLabMedia/open-dibr/blob/main/docs/overview_mpegi_datasets.png)
 ![overview_idlab](https://github.com/IDLabMedia/open-dibr/blob/main/docs/overview_idlab_datasets.png)
 
 |                    | nr. cameras | type   | projection                  | camera placement                                      |
 |--------------------|-------------|--------|-----------------------------|-------------------------------------------------------|
-| ClassroomVideo     | 15          | videos | Equirectangular 360 degrees | within a sphere with radius 10cm                      |
-| Fan                | 15          | videos | Perspective                 | along a planar grid                                   |
-| Frog               | 13          | videos | Perspective                 | along a horizontal line                               |
-| Group              | 21          | videos | Perspective                 | along two wide horizontal arcs                        |
-| Kitchen            | 25          | videos | Perspective                 | along a planar grid                                   |
-| Painter            | 16          | videos | Perspective                 | along a planar grid                                   |
-| Barbershop fisheye | 12          | images | Fisheye Equidistant         | spread across a sphere (radius 72cm) looking outwards |
-| Barbershop mirror  | 21          | images | Perspective                 | along a planar grid                                   |
-| Zen Garden fisheye | 12          | images | Fisheye Equidistant         | spread across a sphere (radius 85cm) looking outwards |
-| Zen Garden mirror  | 21          | images | Perspective                 | along a planar grid                                   |
+| Barbershop_s       | 12          | images | Fisheye Equidistant         | spread across a sphere (radius 72cm) looking outwards |
+| Barbershop_c       | 21          | images | Perspective                 | along a planar grid                                   |
+| Zen_Garden_s       | 12          | images | Fisheye Equidistant         | spread across a sphere (radius 85cm) looking outwards |
+| Zen_Garden_c       | 21          | images | Perspective                 | along a planar grid                                   |
 
-The datasets provided above were derived from the following sources, which contain YUV or EXR files:
-1. MPEG-I datasets: ClassroomVideo, Fan, Frog, Group, Kitchen, Painter. The original datasets, which contain yuv420p10le and yuv420p16le color and depth maps, can be downloaded through https://dms.mpeg.expert/ by MPEG members.
-2. [IDLab MEDIA](https://media.idlab.ugent.be/): Barbershop, Lone Monk, Zen Garden. The original datasets, which contain OpenEXR files, can be downloaded [here](https://github.com/IDLabMedia/large-lightfields-dataset/blob/main/README.md).
+MPEG-I members can download more datasets from https://dms.mpeg.expert/ by clicking on [MPEG-Content](http://mpegfs.int-evry.fr/mpegcontent/)] and logging in. The YCbCr (.yuv) files can be downloaded from folder MPEG-I > Part12-ImmersiveVideo > ctc_content. Note that the YCbCr files need to be encoded by H265/HEVC or as PNGs before being fed to OpenDIBR.
 
-The MPEG-I YUV videos were compressed to MP4s and the IDLab MEDIA EXR images were converted to PNGs.
+![overview_mpeg](https://github.com/IDLabMedia/open-dibr/blob/main/docs/overview_mpegi_datasets.png)
+
+|                    | nr. cameras | type   | projection                  | camera placement                                      |
+|--------------------|-------------|--------|-----------------------------|-------------------------------------------------------|
+| A) ClassroomVideo  | 15          | videos | Equirectangular 360 degrees | within a sphere with radius 10cm                      |
+| O) Fan             | 15          | videos | Perspective                 | along a planar grid                                   |
+| E) Frog            | 13          | videos | Perspective                 | along a horizontal line                               |
+| R) Group           | 21          | videos | Perspective                 | along two wide horizontal arcs                        |
+| J) Kitchen         | 25          | videos | Perspective                 | along a planar grid                                   |
+| D) Painter         | 16          | videos | Perspective                 | along a planar grid                                   |
