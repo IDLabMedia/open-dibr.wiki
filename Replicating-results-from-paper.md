@@ -10,7 +10,7 @@ For six datasets (**Fan, Frog, Kitchen, Painter, Barbershop_c and Zen_Garden_c**
 
 The image below shows which camera was used as input (blue) or output (orange). The choice was made to assign cameras as inputs as much as possible, since the quality of NeRF highly depends on the inputs provided.
 
-![PaperCamSetups.png](https://github.com/jlartois/dibr/blob/main/docs/PaperCamSetups.png)
+![PaperCamSetups.png](https://github.com/IDLabMedia/open-dibr/blob/main/docs/PaperCamSetups.png)
 
 The next sections give instructions on how to generate the output images yourself so that you can compare the visual quality.
 
