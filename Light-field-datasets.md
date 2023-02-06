@@ -197,7 +197,7 @@ Here is a brief overview of what to expect:
 
 The [other folders](https://cloud.ilabt.imec.be/index.php/s/z4bm23cy2ineApS) `visual_quality` and `computational_performance` also contain datasets, some of them derived of datasets provided by the MPEG-I community (see below). They are also ready to be fed to OpenDIBR. However they do not contain all input views. More information can be found in [Replicating results from paper](https://github.com/IDLabMedia/open-dibr/wiki/Replicating-results-from-paper).
 
-MPEG-I members can download more datasets from https://dms.mpeg.expert/ by clicking on [MPEG-Content](http://mpegfs.int-evry.fr/mpegcontent/)] and logging in. The YCbCr (.yuv) files can be downloaded from folder MPEG-I > Part12-ImmersiveVideo > ctc_content. Note that the YCbCr files need to be encoded by H265/HEVC or as PNGs before being fed to OpenDIBR.
+MPEG-I members can download more datasets from https://dms.mpeg.expert/ by clicking on [MPEG-Content](http://mpegfs.int-evry.fr/mpegcontent/) and logging in. The YCbCr (.yuv) files can be downloaded from folder MPEG-I > Part12-ImmersiveVideo > ctc_content. Note that the YCbCr files need to be encoded by H265/HEVC or as PNGs before being fed to OpenDIBR.
 
 ![overview_mpeg](https://github.com/IDLabMedia/open-dibr/blob/main/docs/overview_mpegi_datasets.png)
 
