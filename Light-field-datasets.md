@@ -1,4 +1,4 @@
-The Depth-Image-Based Renderer takes as input a light field dataset, captured by a multi-view camera setup. This dataset should consist of color and depth information for each input camera. This page elaborates on the picture formats that are supported. Note that audio is not supported and will simply be ignored.
+The Depth-Image-Based Renderer (DIBR) takes as input a light field dataset, captured by a multi-view camera setup. This dataset should consist of color and depth information for each input camera. This page elaborates on the picture formats that are supported. Note that audio is not supported and will simply be ignored.
 
 # Requirements
 Two examples of dataset can be found under [Fan](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan) and [Painter](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Painter). These illustrate the general two types of datasets that OpenDIBR accepts:
