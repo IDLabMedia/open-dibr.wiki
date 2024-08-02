@@ -1,7 +1,7 @@
 # Quick start
 This github repo contains small [example datasets](https://github.com/IDLabMedia/open-dibr/tree/main/examples). They can be used to test if the application is working correctly. To run an example, you might need to alter the paths of options `-i` and `-j` to point to where the example is stored on your machine relative to the executable:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json
 ```
 I recommend using `--triangle_deletion_margin` as well, see [Command line examples](#command-line-examples).
 To learn more about how to navigate around the scene and change important settings in the application, [read this](#navigation-in-the-application).
@@ -48,34 +48,34 @@ Command line options to control the output image:
 # Command line examples
 I recommend [playing around with](#navigation-in-the-application) `--triangle_deletion_margin`, since each scene has a different optimal value. For Fan and Painter, the default value of 10 is fine though.
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --triangle_deletion_margin 10
-RealtimeDIBR -i ../../examples/Painter -j ../../examples/Painter/example.json --triangle_deletion_margin 10
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json --triangle_deletion_margin 10
+RealtimeDIBR -i ../../examples/Painter -j ../../examples/Painter/example_opengl.json --triangle_deletion_margin 10
 ```
 
 To see the application in Virtual Reality using SteamVR and a SteamVR-supported HMD:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --vr
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json --vr
 ```
 To freeze the videos in time on a specific frame (starting from zero), e.g. 50, do:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --static --frame_nr 50
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json --static --frame_nr 50
 ```
 To only use a subset of the input cameras for each frame, e.g. 2, execute the command below. This is useful to speed up performance when using larger datasets. The application decides for each frame which 'max\_nr\_inputs' input views are most useful to render the current output view and only processes these. Note that in the case of videos, that still means that all frames of all videos need to be decoded, so do not expect a linear performance improvement.
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --max_nr_inputs 2
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json --max_nr_inputs 2
 ```
 Say you want to save the output images for specific viewpoints and camera intrinsics. First you need to make a JSON file similar to [example_output.json](https://github.com/IDLabMedia/open-dibr/blob/main/examples/Fan/example_output.json) that instead of input cameras, contains the output cameras for which you want to render and save the results. You also need to specify where you want the output images to be saved and make sure this folder exists. For this example, we will simply save everything to the directory with the executable, i.e. ".". The result is a .yuv file that contains a sequence of the output frames in YCbCr yuv444p format.
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json -p ../../examples/Fan/example_output.json -o .
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json -p ../../examples/Fan/example_output.json -o .
 ```
 To measure the time (in milliseconds) it takes to render each frame, you need to specify the path to a CSV file:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --fps_csv ./milliseconds_per_frame.csv
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json --fps_csv ./milliseconds_per_frame.csv
 ```
 
 Output camera with a nice blue background color:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --background 135,206,235
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json --background 135,206,235
 ```
 
 # Navigation in the application
@@ -95,8 +95,8 @@ When in `--vr` mode, the **joysticks** or **trackpads** on the VR controllers ca
 # Common problems
 1. _Option <> does not exist_ or _Argument <> starts with a - but has incorrect syntax_. This occurs when an option should be preceded by `--` instead of `-`, for example:
 ```
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json -static // Returns: Option 's' does not exist
-RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example.json --static // Works
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json -static // Returns: Option 's' does not exist
+RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json --static // Works
 ```
 2. The scene does not look as expected, like in the illustration below. This means that you should try a different value for `triangle_deletion_margin`, which determines how triangles are discarded based on their circumference.
 ![Bad max triangle size values](https://github.com/IDLabMedia/open-dibr/blob/main/docs/max_triangle_size.png)
