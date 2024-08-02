@@ -26,6 +26,7 @@ The supported command line options are described in the tables below. Note that 
 | \-\-mesh_subdivisions | int    | The detail level of the triangle meshes, full resolution if 0, 1/2 resolution if 1, 1/3 resolution if 2, etc. Must lie in [0,5] | 0       | N        |
 | \-\-blending_factor  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;| int    | The higher this factor, the more blending between inputs there is, as an int in [0,10]                                          | 1       | N        |
 | \-\-triangle_deletion_margin | float    | The higher this value, the less strict the threshold for deletion of stretched triangles. Should be > 1. Note that this threshold loosens up for larger depth values, where the depth map is less accurate.                                                       | 10.0       | N        |
+| \-\-cam_speed                | float   | The speed at which the GUI camera moves around                                                                                              | 0.01        | N        |
 
 Command line options related to saving output images and/or performance stats to disk:
 
