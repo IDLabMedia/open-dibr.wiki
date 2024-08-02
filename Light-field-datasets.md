@@ -9,82 +9,86 @@ If you use PNGs, the scene will be static, i.e. objects in the scene will not ch
 
 Per dataset, all PNGs or MP4s are located in the same folder, which is passed through `-i` or `--input_dir` on the command line.
 
-Additionally, each dataset should have a **JSON file** containing information about the camera intrinsics and extrinsics of each input camera. This file is passed through `-j` or `-input_json` on the command line. An [example](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan/example.json) of such a JSON file is:
+Additionally, each dataset should have a **JSON file** containing information about the camera intrinsics and extrinsics of each input camera. This file is passed through `-j` or `-input_json` on the command line. An [example](https://github.com/IDLabMedia/open-dibr/tree/main/examples/Fan/example_colmap.json) of such a JSON file is:
 
 ```
 {
-    "cameras": [
-        {
-            "NameColor": "viewport",
-            "Position": [
-                -2.5,
-                1.65,
-                1.45
-            ],
-            "Rotation": [
-                -33.9126,
-                7.7346,
-                0.0
-            ],
-            "Depth_range": [
-                0.1,
-                30.0
-            ],
-            "Resolution": [
-                1920,
-                1080
-            ],
-            "Projection": "Perspective",
-            "Focal": [
-                2058.73,
-                2058.73
-            ],
-            "Principle_point": [
-                960,
-                540
-            ]
-        },
-        {
-            "NameColor": "v00_texture.mp4",
-            "NameDepth": "v00_depth.mp4",
-            "Position": [
-                -2.6004,
-                1.4765,
-                1.5491
-            ],
-            "Rotation": [
-                -33.9126,
-                7.7346,
-                -0.0
-            ],
-            "Depth_range": [
-                0.35,
-                12.5
-            ],
-            "Resolution": [
-                1920,
-                1080
-            ],
-            "Projection": "Perspective",
-            "Focal": [
-                2058.73,
-                2058.73
-            ],
-            "Principle_point": [
-                960,
-                540
-            ],
-            "BitDepthColor": 8,
-            "BitDepthDepth": 12
-        },
-        .
-        .
-        .
-    ]
+  "Axial_system": "COLMAP",
+  "cameras": [
+    {
+      "NameColor": "viewport",
+      "Position": [
+        1.65,
+        1.45,
+        2.5
+      ],
+      "Rotation": [
+        7.7346,
+        -33.9126,
+        -0.0
+      ],
+      "Depth_range": [
+        0.1,
+        30.0
+      ],
+      "Resolution": [
+        1920,
+        1080
+      ],
+      "Projection": "Perspective",
+      "Focal": [
+        2058.73,
+        2058.73
+      ],
+      "Principle_point": [
+        960,
+        540
+      ]
+    },
+    {
+      "NameColor": "v00_texture.mp4",
+      "NameDepth": "v00_depth.mp4",
+      "Position": [
+        1.4765,
+        1.5491,
+        2.6004
+      ],
+      "Rotation": [
+        7.7346,
+        -33.9126,
+        0.0
+      ],
+      "Depth_range": [
+        0.35,
+        12.5
+      ],
+      "Resolution": [
+        1920,
+        1080
+      ],
+      "Projection": "Perspective",
+      "Focal": [
+        2058.73,
+        2058.73
+      ],
+      "Principle_point": [
+        960,
+        540
+      ],
+      "BitDepthColor": 8,
+      "BitDepthDepth": 12
+    },
+    .
+    .
+    .
+  ]
 }
 ```
 `NameColor` and `NameDepth` hold the filenames of the PNG or MP4 files (including the extension).
-The `Position` (in meters) and `Rotation` (in degrees) of each camera are defined in MPEG's OMAF axial system.
+The `Position` (in meters) and `Rotation` (in degrees) of each camera are defined in the axial system indicated by `Axial_system`. In this case, the `"COLMAP"` axial system is used, but OpenDIBR supports the following options:
+* `"OPENGL"`
+* `"COLMAP"`
+* `"OMAF"`: MPEG's OMAF axial system.
 
 The variable `Projection` describes the projection that was used by the camera that created the light field dataset. `Projection` should be one of the following strings: ["Perspective", "Equirectangular", "Fisheye_Equidistant"]. More information about these projections can be found in the [Blender documentation](https://docs.blender.org/manual/en/latest/render/cycles/object_settings/cameras.html) or on Wikipedia [here](https://en.wikipedia.org/wiki/Equirectangular_projection) and [here](https://en.wikipedia.org/wiki/Fisheye_lens).
 
