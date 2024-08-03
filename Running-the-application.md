@@ -3,6 +3,9 @@ This github repo contains small [example datasets](https://github.com/IDLabMedia
 ```
 RealtimeDIBR -i ../../examples/Fan -j ../../examples/Fan/example_opengl.json
 ```
+
+The axial system used in `example_opengl.json` is that of OpenGL. In the `examples/` folder, there are json files for the 3 axial systems that OpenDIBR supports: `OpenGL`, `Colmap` and `OMAF` (of MPEG).
+
 I recommend using `--triangle_deletion_margin` as well, see [Command line examples](#command-line-examples).
 To learn more about how to navigate around the scene and change important settings in the application, [read this](#navigation-in-the-application).
 
